@@ -5,6 +5,7 @@ import me.matl114.hacks.api.ModuleGroup;
 import me.matl114.managers.config.Config;
 import me.matl114.managers.config.ConfigLoader;
 import me.matl114.plugins.SlimefunHelperPlugin;
+import me.matl114.versioned.ModVersion;
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
 
@@ -17,6 +18,7 @@ public final class ExamplePlugin implements SlimefunHelperPlugin {
     public void onConfigBootstrap() {
         EXAMPLE_CONFIG = ConfigLoader.loadRuntimeConfig("example_config.yml", "example config").markForSave();
         EXAMPLE_CONFIG_2 = ConfigLoader.loadRuntimeConfig("example_config_2.yml", "example config 2").markForSave();
+        registerConfig(EXAMPLE_CONFIG);
         registerConfig(EXAMPLE_CONFIG_2);
     }
 
@@ -32,6 +34,11 @@ public final class ExamplePlugin implements SlimefunHelperPlugin {
 
     @Override
     public void postInitialize() {}
+
+    @Override
+    public ModVersion getMinimumVersion() {
+        return ModVersion.parse("1.2.1.1");
+    }
 
     @Override
     public String getPluginId() {
